@@ -148,17 +148,20 @@
   <script>
     const ANDROID_REPO = "ipsoyob/BlitzVoiceManagerAndroid";
     const WIN_REPO = "ipsoyob/BlitzVoiceManager";
+    const GITHUB_API = "https://api." + "https://github.com";
+    const GITHUB_WEB = "https://" + "https://github.com";
 
     async function fetchAsset(repo, ext, btnId, metaId, fallbackLabel) {
       const btn = document.getElementById(btnId);
       const meta = document.getElementById(metaId);
-      const fallbackUrl = `https://github.com{repo}/releases/latest`;
+      const fallbackUrl = GITHUB_WEB + repo + "/releases/latest";
       btn.href = fallbackUrl;
 
       try {
-        const res = await fetch(`https://github.com{repo}/releases/latest`);
+        const res = await fetch(GITHUB_API + repo + "/releases/latest");
         if (!res.ok) throw new Error("Release not found");
         const data = await res.json();
+
         const ver = data.tag_name || "";
         const asset = (data.assets || []).find(a => a.name.toLowerCase().endsWith(ext));
 
