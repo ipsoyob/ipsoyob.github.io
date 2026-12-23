@@ -112,13 +112,13 @@
     </p>
 
     <div class="buttons">
-      <a id="btn-apk" class="btn btn-android" href="https://github.com" target="_blank">
+      <a id="btn-apk" class="btn btn-android" href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid/releases/download/v1.1/BlitzVoiceManager.apk" target="_blank">
         <span class="btn-title">📱 Скачать для Android</span>
-        <span id="meta-apk" class="btn-meta">APK • Загрузка версии...</span>
+        <span id="meta-apk" class="btn-meta">v1.1 • APK</span>
       </a>
-      <a id="btn-exe" class="btn btn-win" href="https://github.com" target="_blank">
+      <a id="btn-exe" class="btn btn-win" href="https://github.com/ipsoyob/BlitzVoiceManager/releases/download/v1.4.2/BlitzVoiceManager.exe" target="_blank">
         <span class="btn-title">💻 Скачать для Windows</span>
-        <span id="meta-exe" class="btn-meta">EXE • Загрузка версии...</span>
+        <span id="meta-exe" class="btn-meta">v1.4.2 • EXE</span>
       </a>
     </div>
 
@@ -138,29 +138,25 @@
     </div>
 
     <div class="links">
-      <a href="https://t.me/putin_blitz" target="_blank">✈ Telegram-канал</a>
+      <a href="https://t.me" target="_blank">✈ Telegram-канал</a>
       <a href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid" target="_blank">🐙 Код Android</a>
       <a href="https://github.com/ipsoyob/BlitzVoiceManager" target="_blank">🐙 Код Windows</a>
-      <a class="safe" href="https://www.virustotal.com/gui/file/9ca3602cd01f94dbf57e6c47828c25f7975f3d717ce227424023e370dcc8e176?nocache=1" target="_blank">✓ Проверка VirusTotal</a>
+      <a class="safe" href="https://virustotal.com" target="_blank">✓ Проверка VirusTotal</a>
     </div>
   </div>
 
   <script>
     const ANDROID_REPO = "ipsoyob/BlitzVoiceManagerAndroid";
     const WIN_REPO = "ipsoyob/BlitzVoiceManager";
-    const GITHUB_API = ["https:/", "api." + "github.com", "repos", ""].join("/");
-    const GITHUB_WEB = ["https:/", "github.com", ""].join("/");
-    async function fetchAsset(repo, ext, btnId, metaId, fallbackLabel) {
+
+    async function fetchAsset(repo, ext, btnId, metaId) {
       const btn = document.getElementById(btnId);
       const meta = document.getElementById(metaId);
-      const fallbackUrl = GITHUB_WEB + repo + "/releases/latest";
-      btn.href = fallbackUrl;
 
       try {
-        const res = await fetch(GITHUB_API + repo + "/releases/latest");
-        if (!res.ok) throw new Error("Release not found");
+        const res = await fetch(`https://github.com{repo}/releases/latest`);
+        if (!res.ok) return;
         const data = await res.json();
-
         const ver = data.tag_name || "";
         const asset = (data.assets || []).find(a => a.name.toLowerCase().endsWith(ext));
 
@@ -168,16 +164,12 @@
           const mb = (asset.size / (1024 * 1024)).toFixed(1);
           btn.href = asset.browser_download_url;
           meta.textContent = `${ver} • ${ext.replace(".", "").toUpperCase()} (${mb} МБ)`;
-        } else {
-          meta.textContent = `${ver ? ver + " • " : ""}${fallbackLabel}`;
         }
-      } catch (e) {
-        meta.textContent = fallbackLabel;
-      }
+      } catch (e) {}
     }
 
-    fetchAsset(ANDROID_REPO, ".apk", "btn-apk", "meta-apk", "APK • Скачать с GitHub");
-    fetchAsset(WIN_REPO, ".exe", "btn-exe", "meta-exe", "EXE • Скачать с GitHub");
+    fetchAsset(ANDROID_REPO, ".apk", "btn-apk", "meta-apk");
+    fetchAsset(WIN_REPO, ".exe", "btn-exe", "meta-exe");
   </script>
 </body>
 </html>
