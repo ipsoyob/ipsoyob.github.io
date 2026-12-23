@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blitz Voice Manager — Озвучки для Tanks Blitz в 1 клик</title>
+  <meta name="description" content="Бесплатный автоустановщик авторских озвучек и модов с ForBlitz для Tanks Blitz на Android и Windows. Открытый код, проверка VirusTotal." />
+  <style>
+    :root {
+      --bg: #111318;
+      --card: #181b22;
+      --elem: #21252f;
+      --border: #2a2e3a;
+      --accent: #ff8c00;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 680px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 140, 0, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(255, 140, 0, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.3px; }
+    h1 span { color: var(--accent); }
+    p.sub { color: var(--muted); font-size: 15px; line-height: 1.55; margin-bottom: 26px; }
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 540px) { .buttons { grid-template-columns: 1fr; } }
+    .btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-android { background: var(--accent); color: #111318; }
+    .btn-win { background: var(--elem); color: var(--text); border: 1px solid var(--border); }
+    .btn-title { font-size: 16px; margin-bottom: 4px; }
+    .btn-meta { font-size: 12px; opacity: 0.85; font-weight: 600; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    @media (max-width: 540px) { .features { grid-template-columns: 1fr; } }
+    .feat {
+      background: var(--elem);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .feat b { display: block; font-size: 13px; margin-bottom: 4px; color: var(--text); }
+    .feat span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .links a { color: var(--muted); text-decoration: none; }
+    .links a:hover { color: var(--accent); }
+    .safe { color: var(--green) !important; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">⚡ TANKS BLITZ • ANDROID & PC</div>
+    <h1>BLITZ <span>VOICE MANAGER</span></h1>
+    <p class="sub">
+      Устанавливай авторские озвучки без цензуры и лучшие паки с ForBlitz в 1 клик.
+      Никакой ручной возни с папками и откат на оригинал за секунду.
+    </p>
+
+    <div class="buttons">
+      <a id="btn-apk" class="btn btn-android" href="https://github.com" target="_blank">
+        <span class="btn-title">📱 Скачать для Android</span>
+        <span id="meta-apk" class="btn-meta">APK • Загрузка версии...</span>
+      </a>
+      <a id="btn-exe" class="btn btn-win" href="https://github.com" target="_blank">
+        <span class="btn-title">💻 Скачать для Windows</span>
+        <span id="meta-exe" class="btn-meta">EXE • Загрузка версии...</span>
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <b>🔥 Эксклюзивные паки</b>
+        <span>Озвучки, которые не пропускает модерация ForBlitz + общая база модов.</span>
+      </div>
+      <div class="feat">
+        <b>↺ Откат на Сток</b>
+        <span>Оригинальная озвучка вшита в лаунчер — возврат в один клик.</span>
+      </div>
+      <div class="feat">
+        <b>🛡 Открытый код</b>
+        <span>Исходники на GitHub и проверка каждого билда через VirusTotal.</span>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="https://t.me/putin_blitz" target="_blank">✈ Telegram-канал</a>
+      <a href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid" target="_blank">🐙 Код Android</a>
+      <a href="https://github.com/ipsoyob/BlitzVoiceManager" target="_blank">🐙 Код Windows</a>
+      <a class="safe" href="https://www.virustotal.com/gui/file/9ca3602cd01f94dbf57e6c47828c25f7975f3d717ce227424023e370dcc8e176?nocache=1" target="_blank">✓ Проверка VirusTotal</a>
+    </div>
+  </div>
+
+  <script>
+    const ANDROID_REPO = "ipsoyob/BlitzVoiceManagerAndroid";
+    const WIN_REPO = "ipsoyob/BlitzVoiceManager";
+
+    async function fetchAsset(repo, ext, btnId, metaId, fallbackLabel) {
+      const btn = document.getElementById(btnId);
+      const meta = document.getElementById(metaId);
+      const fallbackUrl = `https://github.com{repo}/releases/latest`;
+      btn.href = fallbackUrl;
+
+      try {
+        const res = await fetch(`https://github.com{repo}/releases/latest`);
+        if (!res.ok) throw new Error("Release not found");
+        const data = await res.json();
+        const ver = data.tag_name || "";
+        const asset = (data.assets || []).find(a => a.name.toLowerCase().endsWith(ext));
+
+        if (asset) {
+          const mb = (asset.size / (1024 * 1024)).toFixed(1);
+          btn.href = asset.browser_download_url;
+          meta.textContent = `${ver} • ${ext.replace(".", "").toUpperCase()} (${mb} МБ)`;
+        } else {
+          meta.textContent = `${ver ? ver + " • " : ""}${fallbackLabel}`;
+        }
+      } catch (e) {
+        meta.textContent = fallbackLabel;
+      }
+    }
+
+    fetchAsset(ANDROID_REPO, ".apk", "btn-apk", "meta-apk", "APK • Скачать с GitHub");
+    fetchAsset(WIN_REPO, ".exe", "btn-exe", "meta-exe", "EXE • Скачать с GitHub");
+  </script>
+</body>
+</html>
