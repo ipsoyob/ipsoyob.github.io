@@ -148,9 +148,8 @@
   <script>
     const ANDROID_REPO = "ipsoyob/BlitzVoiceManagerAndroid";
     const WIN_REPO = "ipsoyob/BlitzVoiceManager";
-    const GITHUB_API = "https://api." + "https://github.com";
-    const GITHUB_WEB = "https://" + "https://github.com";
-
+    const GITHUB_API = ["https:/", "https://github.com", "repos", ""].join("/");
+    const GITHUB_WEB = ["https:/", "github.com", ""].join("/");
     async function fetchAsset(repo, ext, btnId, metaId, fallbackLabel) {
       const btn = document.getElementById(btnId);
       const meta = document.getElementById(metaId);
