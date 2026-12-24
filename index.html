@@ -4,468 +4,582 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blitz Voice Manager — Озвучки для Tanks Blitz в 1 клик</title>
-  <meta name="description" content="Бесплатный автоустановщик авторских озвучек и модов с ForBlitz для Tanks Blitz на Android и Windows. Открытый код, проверка VirusTotal." />
   <style>
     :root {
-      --bg: #0b0d11;
-      --surface: #13161d;
-      --surface-hover: #191d26;
+      --bg: #0b0d12;
+      --bg-card: #12151e;
+      --bg-elev: #181c28;
       --border: rgba(255, 255, 255, 0.08);
-      --accent: #ff8c00;
-      --accent-glow: rgba(255, 140, 0, 0.22);
+      --border-hover: rgba(255, 159, 28, 0.45);
+      --accent: #ff9f1c;
+      --accent-hover: #ffb246;
+      --accent-glow: rgba(255, 159, 28, 0.22);
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --green: #10b981;
+      --green: #34d399;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(255, 159, 28, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06), transparent 45%);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
       display: flex;
       flex-direction: column;
     }
 
-    /* Фоновое свечение и сетка */
-    .bg-glow {
-      position: fixed;
-      top: -180px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 900px;
-      height: 520px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(11, 13, 17, 0) 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at top, black 30%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 80%);
-      pointer-events: none;
-      z-index: 0;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    /* Навбар */
-    header {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
+    .container {
       width: 100%;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 22px 24px;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 18, 0.78);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      min-height: 64px;
+      padding: 10px 0;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.4px;
-      text-decoration: none;
-      color: var(--text);
     }
-    .logo-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), #ff5500);
-      color: #0b0d11;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      box-shadow: 0 4px 16px rgba(255, 140, 0, 0.35);
+
+    .logo span {
+      color: var(--accent);
     }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
+
+    .nav-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
-      transition: color 0.15s;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
     }
-    .nav-links a:hover { color: var(--text); }
-    .nav-ssd {
-      background: rgba(255, 140, 0, 0.12);
-      color: var(--accent) !important;
-      border: 1px solid rgba(255, 140, 0, 0.35);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px !important;
-      transition: background 0.15s, transform 0.15s !important;
-    }
-    .nav-ssd:hover {
-      background: rgba(255, 140, 0, 0.22);
+
+    .nav-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
       transform: translateY(-1px);
     }
 
-    /* Главный Hero-блок */
-    main {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 36px 24px 64px;
-      flex: 1;
+    .nav-btn.ssd {
+      color: var(--accent);
+      border-color: rgba(255, 159, 28, 0.3);
+      background: rgba(255, 159, 28, 0.08);
     }
+
+    .nav-btn.ssd:hover {
+      background: rgba(255, 159, 28, 0.16);
+      border-color: var(--accent);
+    }
+
     .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-      margin-bottom: 64px;
+      padding: 56px 0 36px;
+      text-align: center;
     }
-    @media (max-width: 880px) {
-      .hero { grid-template-columns: 1fr; gap: 36px; text-align: center; }
-      .hero-actions { justify-content: center; }
-      .trust-bar { justify-content: center; }
-    }
+
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--accent);
+      background: rgba(255, 159, 28, 0.1);
+      border: 1px solid rgba(255, 159, 28, 0.28);
       margin-bottom: 20px;
     }
+
     h1 {
-      font-size: clamp(34px, 5vw, 52px);
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      margin-bottom: 18px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 720px;
+      margin: 0 auto 16px;
     }
+
     h1 span {
-      background: linear-gradient(90deg, #ff9d00, #ff5e00);
+      background: linear-gradient(135deg, #ff9f1c 0%, #ffbf69 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 16.5px;
-      line-height: 1.6;
-      margin-bottom: 30px;
-      max-width: 540px;
-    }
-    @media (max-width: 880px) { .hero-sub { margin-left: auto; margin-right: auto; } }
 
-    .hero-actions {
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .download-group {
       display: flex;
+      justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
-    .btn {
-      display: inline-flex;
+
+    .dl-btn {
+      display: flex;
       align-items: center;
       gap: 12px;
-      padding: 15px 24px;
-      border-radius: 14px;
-      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 12px;
       font-weight: 700;
-      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-      min-width: 220px;
+      text-align: left;
+      transition: all 0.2s ease;
+      min-width: 230px;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #ff6a00);
-      color: #0b0d11;
-      box-shadow: 0 10px 28px rgba(255, 140, 0, 0.28);
+
+    .dl-btn.primary {
+      background: var(--accent);
+      color: #0b0d12;
+      box-shadow: 0 8px 28px var(--accent-glow);
     }
-    .btn-primary:hover { box-shadow: 0 14px 34px rgba(255, 140, 0, 0.42); }
-    .btn-secondary {
-      background: var(--surface);
+
+    .dl-btn.primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 159, 28, 0.35);
+    }
+
+    .dl-btn.secondary {
+      background: var(--bg-card);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { background: var(--surface-hover); border-color: rgba(255,255,255,0.18); }
-    .btn-icon { font-size: 22px; }
-    .btn-text { display: flex; flex-direction: column; text-align: left; }
-    .btn-title { font-size: 15px; line-height: 1.2; }
-    .btn-meta { font-size: 11.5px; opacity: 0.78; font-weight: 600; margin-top: 2px; }
+
+    .dl-btn.secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-elev);
+      transform: translateY(-2px);
+    }
+
+    .dl-icon {
+      font-size: 22px;
+    }
+
+    .dl-info small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
 
     .trust-bar {
       display: flex;
       align-items: center;
-      gap: 18px;
+      justify-content: center;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 13px;
       color: var(--muted);
+      margin-bottom: 44px;
     }
+
     .trust-bar a {
       color: var(--green);
-      text-decoration: none;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      transition: all 0.2s ease;
     }
-    .trust-bar a:hover { text-decoration: underline; }
 
-    /* Мокап окна лаунчера справа */
-    .mockup {
-      background: #14171f;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 140, 0, 0.08);
-      text-align: left;
-      position: relative;
+    .trust-bar a:hover {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
     }
+
+    .trust-bar .gh-link {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+    }
+
+    .trust-bar .gh-link:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mockup-wrap {
+      max-width: 680px;
+      margin: 0 auto 56px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 159, 28, 0.06);
+      overflow: hidden;
+      text-align: left;
+    }
+
     .mockup-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      padding: 12px 16px;
+      background: #0e1118;
       border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
     }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 9px; height: 9px; border-radius: 50%; background: #2d3342; }
-    .dots span:first-child { background: #ef4444; }
-    .dots span:nth-child(2) { background: #f59e0b; }
-    .dots span:last-child { background: #10b981; }
 
-    .mock-item {
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+
+    .mockup-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+    }
+
+    .mockup-ver {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mockup-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pack-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #1c202b;
-      border: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: 10px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .mock-item.active {
+
+    .pack-row:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .pack-row.active {
       border-color: var(--accent);
-      background: rgba(255, 140, 0, 0.07);
+      background: rgba(255, 159, 28, 0.08);
     }
-    .mock-tag {
+
+    .pack-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .badge {
       font-size: 10px;
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(255, 140, 0, 0.16);
-      color: var(--accent);
-      margin-right: 8px;
-    }
-    .mock-install {
-      margin-top: 12px;
-      background: var(--accent);
-      color: #0b0d11;
-      text-align: center;
-      font-weight: 800;
-      font-size: 12.5px;
-      padding: 11px;
-      border-radius: 9px;
+      padding: 2px 7px;
+      border-radius: 5px;
       letter-spacing: 0.4px;
     }
 
-    /* Сетка преимуществ */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+    .badge.ofic {
+      background: var(--accent);
+      color: #0b0d12;
     }
-    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--surface);
+
+    .badge.fb {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .pack-icon {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pack-row.active .pack-icon {
+      color: var(--accent);
+    }
+
+    .install-mock-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .install-mock-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .feat-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
-      transition: transform 0.15s, border-color 0.15s;
+      padding: 24px;
+      transition: all 0.2s ease;
     }
-    .card:hover {
+
+    .feat-card:hover {
+      border-color: var(--border-hover);
       transform: translateY(-3px);
-      border-color: rgba(255, 140, 0, 0.35);
     }
-    .card-ico {
+
+    .feat-icon {
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: rgba(255, 140, 0, 0.12);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
+      background: rgba(255, 159, 28, 0.12);
+      border: 1px solid rgba(255, 159, 28, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 18px;
       margin-bottom: 14px;
     }
-    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    .feat-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feat-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
     footer {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px;
+      margin-top: auto;
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      padding: 22px 0;
       font-size: 13px;
       color: var(--muted);
     }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--accent); }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="bg-grid"></div>
 
   <header>
-    <a class="logo" href="#">
-      <div class="logo-icon">⚡</div>
-      <span>BLITZ VOICE MANAGER</span>
-    </a>
-    <nav class="nav-links">
-      <a href="https://t.me/putin_blitz" target="_blank">Telegram</a>
-      <a href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid" target="_blank">GitHub Android</a>
-      <a href="https://github.com/ipsoyob/BlitzVoiceManager" target="_blank">GitHub PC</a>
-      <a class="nav-ssd" href="https://yoomoney.ru/fundraise/1MC7V66STTN.261224" target="_blank">💾 Сбор на новый SSD</a>
-    </nav>
+    <div class="container nav">
+      <a href="#" class="logo">⚡ <span>BLITZ</span> VOICE MANAGER</a>
+      <div class="nav-links">
+        <a href="https://t.me/putin_blitz" target="_blank" rel="noopener" class="nav-btn">Telegram</a>
+        <a href="https://github.com/ipsoyob/BlitzVoiceManager" target="_blank" rel="noopener" class="nav-btn">GitHub PC (Rust)</a>
+        <a href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid" target="_blank" rel="noopener" class="nav-btn">GitHub Android</a>
+        <a href="https://yoomoney.ru/fundraise/1MC7V66STTN.261224" target="_blank" rel="noopener" class="nav-btn ssd">💾 Сбор на новый SSD</a>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main class="container">
     <section class="hero">
-      <div>
-        <div class="pill">⚡ Tanks Blitz • Android &amp; Windows</div>
-        <h1>Озвучки экипажа <span>без цензуры</span> в 1 клик</h1>
-        <p class="hero-sub">
-          Устанавливай эксклюзивные паки, которые не пропускает ForBlitz, и лучшие моды с портала без ручной возни с папками. Возврат оригинала за секунду.
-        </p>
+      <div class="pill">⚡ Tanks Blitz • Android & Windows</div>
+      <h1>Озвучки экипажа <span>без цензуры</span> в 1 клик</h1>
+      <p class="subtitle">
+        Устанавливай эксклюзивные паки, которые не пропускает ForBlitz, и лучшие моды с портала без ручной возни с папками. Возврат оригинала за секунду.
+      </p>
 
-        <div class="hero-actions">
-          <a id="btn-apk" class="btn btn-primary" href="https://github.com" target="_blank">
-            <span class="btn-icon">📱</span>
-            <span class="btn-text">
-              <span class="btn-title">Скачать для Android</span>
-              <span id="meta-apk" class="btn-meta">v1.1 • APK</span>
-            </span>
-          </a>
-
-          <a id="btn-exe" class="btn btn-secondary" href="https://github.com" target="_blank">
-            <span class="btn-icon">💻</span>
-            <span class="btn-text">
-              <span class="btn-title">Скачать для Windows</span>
-              <span id="meta-exe" class="btn-meta">v1.4.2 • EXE</span>
-            </span>
-          </a>
-        </div>
+      <div class="download-group">
+        <a href="https://github.com/ipsoyob/BlitzVoiceManager/releases/download/v2.0/BlitzVoiceManager.exe" class="dl-btn primary">
+          <span class="dl-icon">💻</span>
+          <div class="dl-info">
+            Скачать для Windows
+            <small>v2.0 • EXE (12.2 МБ)</small>
+          </div>
+        </a>
+        <a href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid/releases" target="_blank" rel="noopener" class="dl-btn secondary">
+          <span class="dl-icon">📱</span>
+          <div class="dl-info">
+            Скачать для Android
+            <small>v1.1 • APK (15.8 МБ)</small>
+          </div>
+        </a>
+      </div>
 
       <div class="trust-bar">
-      <a href="https://www.virustotal.com/gui/file/89ffcc342f8ce09e77a01b5cd536a54cc682121c9040d9d130c289af0c2ae20e?nocache=1" target="_blank">✓ VirusTotal (Windows)</a>
-      <span>•</span>
-      <a href="https://www.virustotal.com/gui/file/4202f6272b9d0efd0422d3caf3b97ce325bf581aa8c07b56fab8810f34a5452c" target="_blank">✓ VirusTotal (Android)</a>
-      <span>•</span>
-      <span>100% открытый исходный код</span>
-    </div>
+        <a href="https://www.virustotal.com/gui/file/89ffcc342f8ce09e77a01b5cd536a54cc682121c9040d9d130c289af0c2ae20e?nocache=1" target="_blank" rel="noopener">✓ VirusTotal (Windows)</a>
+        <a href="https://www.virustotal.com/gui/file/4202f6272b9d0efd0422d3caf3b97ce325bf581aa8c07b56fab8810f34a5452c" target="_blank" rel="noopener">✓ VirusTotal (Android)</a>
+        <a href="https://github.com/ipsoyob/BlitzVoiceManager" target="_blank" rel="noopener" class="gh-link">⟨/⟩ 100% открытый исходный код</a>
+      </div>
 
-
-      <div class="mockup">
+      <div class="mockup-wrap">
         <div class="mockup-top">
-          <div class="dots"><span></span><span></span><span></span></div>
-          <span>⚡ BLITZ VOICE MANAGER</span>
-          <span style="color: var(--accent);">v2.0</span>
+          <div class="dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="mockup-title">⚡ BLITZ VOICE MANAGER</div>
+          <div class="mockup-ver">v2.0</div>
         </div>
-
-        <div class="mock-item active">
-          <div><span class="mock-tag">ОФИЦ</span><b>Авторский пак (без цензуры)</b></div>
-          <span style="color: var(--accent);">♥</span>
+        <div class="mockup-body">
+          <div class="pack-row active" onclick="selectMock(this, 'Авторский пак (без цензуры)')">
+            <div class="pack-left">
+              <span class="badge ofic">ОФИЦ</span>
+              <span>Авторский пак (без цензуры)</span>
+            </div>
+            <span class="pack-icon">♥</span>
+          </div>
+          <div class="pack-row" onclick="selectMock(this, 'Marmok PC Voiceover')">
+            <div class="pack-left">
+              <span class="badge fb">FORBLITZ</span>
+              <span>Marmok PC Voiceover</span>
+            </div>
+            <span class="pack-icon">▶</span>
+          </div>
+          <div class="pack-row" onclick="selectMock(this, 'Kafka Honkai: Star Rail')">
+            <div class="pack-left">
+              <span class="badge fb">FORBLITZ</span>
+              <span>Kafka Honkai: Star Rail</span>
+            </div>
+            <span class="pack-icon">▶</span>
+          </div>
+          <button id="mock-btn" class="install-mock-btn" onclick="mockInstall()">УСТАНОВИТЬ В 1 КЛИК</button>
         </div>
-        <div class="mock-item">
-          <div><span class="mock-tag">FORBLITZ</span>Marmok PC Voiceover</div>
-          <span style="color: var(--muted);">▶</span>
-        </div>
-        <div class="mock-item">
-          <div><span class="mock-tag">FORBLITZ</span>Kafka Honkai: Star Rail</div>
-          <span style="color: var(--muted);">▶</span>
-        </div>
-
-        <div class="mock-install">УСТАНОВИТЬ В 1 КЛИК</div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <div class="card-ico">🔥</div>
-        <h3>То, чего нет на ForBlitz</h3>
-        <p>Эксклюзивные мемные озвучки без жёсткой цензуры, плюс общая библиотека всех популярных паков с портала.</p>
+    <section class="features">
+      <div class="feat-card">
+        <div class="feat-icon">🔥</div>
+        <h3>Эксклюзивы без цензуры</h3>
+        <p>Авторские и мемные озвучки, которые не проходят модерацию портала, плюс весь каталог популярных паков в одном окне.</p>
       </div>
-      <div class="card">
-        <div class="card-ico">↺</div>
-        <h3>Мгновенный откат на Сток</h3>
-        <p>Оригинальная озвучка уже вшита внутрь лаунчера. Если захочешь вернуть стандартные голоса — хватит одного нажатия.</p>
+      <div class="feat-card">
+        <div class="feat-icon">↺</div>
+        <h3>Откат на сток без сети</h3>
+        <p>Оригинальные банки уже вшиты внутрь лаунчера. Вернуть стандартную озвучку можно в одно нажатие даже офлайн.</p>
       </div>
-      <div class="card">
-        <div class="card-ico">🚀</div>
-        <h3>Нативный и лёгкий софт</h3>
-        <p>ПК-версия написана на Rust (~9 МБ, без тяжёлых фреймворков), а Android-установщик сам решает проблему доступа к папкам.</p>
+      <div class="feat-card">
+        <div class="feat-icon">🚀</div>
+        <h3>Быстрый нативный софт</h3>
+        <p>ПК-версия собрана на Rust (12 МБ, мгновенный запуск), а клиент для Android сам настраивает доступ к игровым папкам.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>by @putin_blitz • Tanks Blitz Modding</span>
-    <div style="display: flex; gap: 18px;">
-      <a href="https://t.me/putin_blitz" target="_blank">Telegram-канал</a>
-      <a href="https://yoomoney.ru/fundraise/1MC7V66STTN.261224" target="_blank">Поддержать сбор на SSD</a>
+    <div class="container footer-inner">
+      <div>by @putin_blitz • Tanks Blitz Modding</div>
+      <div class="footer-links">
+        <a href="https://t.me/putin_blitz" target="_blank" rel="noopener">Telegram-канал</a>
+        <a href="https://github.com/ipsoyob/BlitzVoiceManager" target="_blank" rel="noopener">Исходники PC</a>
+        <a href="https://github.com/ipsoyob" target="_blank" rel="noopener">Исходники Android</a>
+        <a href="https://yoomoney.ru/fundraise/1MC7V66STTN.261224" target="_blank" rel="noopener">Поддержать сбор на SSD</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    const ANDROID_REPO = "ipsoyob/BlitzVoiceManagerAndroid";
-    const WIN_REPO = "ipsoyob/BlitzVoiceManager";
-
-    async function fetchAsset(repo, ext, btnId, metaId) {
-      const btn = document.getElementById(btnId);
-      const meta = document.getElementById(metaId);
-      try {
-        const host = ["api", "github", "com"].join(".");
-        const res = await fetch(`https://${host}/repos/${repo}/releases/latest`);
-        if (!res.ok) return;
-        const data = await res.json();
-        const ver = data.tag_name || "";
-        const asset = (data.assets || []).find(a => a.name.toLowerCase().endsWith(ext));
-        if (asset) {
-          const mb = (asset.size / (1024 * 1024)).toFixed(1);
-          btn.href = asset.browser_download_url;
-          meta.textContent = `${ver} • ${ext.replace(".", "").toUpperCase()} (${mb} МБ)`;
-        }
-      } catch (e) {}
+    let currentPack = "Авторский пак (без цензуры)";
+    function selectMock(el, name) {
+      document.querySelectorAll('.pack-row').forEach(r => r.classList.remove('active'));
+      el.classList.add('active');
+      currentPack = name;
+      const btn = document.getElementById('mock-btn');
+      btn.textContent = 'УСТАНОВИТЬ: ' + name.toUpperCase();
+      btn.style.background = '#ff9f1c';
     }
-
-    fetchAsset(ANDROID_REPO, ".apk", "btn-apk", "meta-apk");
-    fetchAsset(WIN_REPO, ".exe", "btn-exe", "meta-exe");
+    function mockInstall() {
+      const btn = document.getElementById('mock-btn');
+      btn.textContent = '✓ УСТАНОВЛЕНО: ' + currentPack.toUpperCase();
+      btn.style.background = '#34d399';
+    }
   </script>
 </body>
 </html>
-
