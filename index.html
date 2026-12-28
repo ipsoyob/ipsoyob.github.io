@@ -642,9 +642,11 @@
 </script>
   <script>
 (async function () {
+  const API = "https://" + "api.github." + "com/repos/ipsoyob/";
+
   async function syncRelease(repo, btnId, metaId, ext) {
     try {
-      const res = await fetch(`https://github.com{repo}/releases/latest`);
+      const res = await fetch(API + repo + "/releases/latest");
       if (!res.ok) return;
       const data = await res.json();
       const ver = (data.tag_name || "").replace(/^v/i, "");
@@ -663,8 +665,6 @@
   syncRelease("BlitzVoiceManagerAndroid", "and-dl", "and-meta", "apk");
 })();
 </script>
-</body>
-
 
 </body>
 </html>
