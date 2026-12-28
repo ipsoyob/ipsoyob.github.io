@@ -476,19 +476,19 @@
         Устанавливай эксклюзивные паки, которые не пропускает ForBlitz, и лучшие моды с портала без ручной возни с папками. Возврат оригинала за секунду.
       </p>
 
-      <div class="download-group">
+<div class="download-group">
   <a id="win-dl" href="https://github.com/ipsoyob/BlitzVoiceManager/releases/download/v2.1/BlitzVoiceManager.exe" class="dl-btn primary">
     <span class="dl-icon">💻</span>
     <div class="dl-info">
       Скачать для Windows
-      <small id="win-meta">Загрузка версии... • EXE</small>
+      <small id="win-meta">v2.1 • EXE</small>
     </div>
   </a>
   <a id="and-dl" href="https://github.com/ipsoyob/BlitzVoiceManagerAndroid/releases/download/v2.0/BlitzVoiceManager.apk" target="_blank" rel="noopener" class="dl-btn secondary">
     <span class="dl-icon">📱</span>
     <div class="dl-info">
       Скачать для Android
-      <small id="and-meta">Загрузка версии... • APK</small>
+      <small id="and-meta">v2.0 • APK</small>
     </div>
   </a>
 </div>
@@ -640,6 +640,31 @@
   } catch (e) {}
 })();
 </script>
+  <script>
+(async function () {
+  async function syncRelease(repo, btnId, metaId, ext) {
+    try {
+      const res = await fetch(`https://github.com{repo}/releases/latest`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const ver = (data.tag_name || "").replace(/^v/i, "");
+      const asset = (data.assets || []).find(a => a.name.toLowerCase().endsWith("." + ext.toLowerCase()));
+      if (asset && asset.browser_download_url) {
+        document.getElementById(btnId).href = asset.browser_download_url;
+      }
+      if (ver) {
+        const sizeMb = asset ? ` (${(asset.size / 1024 / 1024).toFixed(1)} МБ)` : "";
+        document.getElementById(metaId).textContent = `v${ver} • ${ext.toUpperCase()}${sizeMb}`;
+      }
+    } catch (e) {}
+  }
+
+  syncRelease("BlitzVoiceManager", "win-dl", "win-meta", "exe");
+  syncRelease("BlitzVoiceManagerAndroid", "and-dl", "and-meta", "apk");
+})();
+</script>
+</body>
+
 
 </body>
 </html>
