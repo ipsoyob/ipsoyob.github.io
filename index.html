@@ -581,5 +581,72 @@
       btn.style.background = '#34d399';
     }
   </script>
+<script>
+(async function autoSyncSite() {
+  const BASE = "https://github.com/ipsoyob/blitz-voice-packs";
+  const ts = "?t=" + Math.floor(Date.now() / 60000);
+
+  try {
+    // 1. Версия и ссылка Windows (app_version.json)
+    const winRes = await fetch(BASE + "/app_version.json" + ts);
+    if (winRes.ok) {
+      const win = await winRes.json();
+      const winBtn = document.getElementById("win-dl-btn");
+      const winTxt = document.getElementById("win-ver-text");
+      const prevVer = document.getElementById("preview-ver");
+      if (win.url && winBtn) winBtn.href = win.url;
+      if (win.version && winTxt) winTxt.textContent = `v${win.version} • EXE`;
+      if (win.version && prevVer) prevVer.textContent = `v${win.version}`;
+    }
+  } catch (e) {}
+
+  try {
+    // 2. Версия и ссылка Android (android_version.json)
+    const andRes = await fetch(BASE + "/android_version.json" + ts);
+    if (andRes.ok) {
+      const and = await andRes.json();
+      const andBtn = document.getElementById("and-dl-btn");
+      const andTxt = document.getElementById("and-ver-text");
+      if (and.apk_url && andBtn) andBtn.href = and.apk_url;
+      if (and.version && andTxt) andTxt.textContent = `v${and.version} • APK`;
+    }
+  } catch (e) {}
+
+  try {
+    // 3. Процент сбора на SSD (ad.json)
+    const adRes = await fetch(BASE + "/ad.json" + ts);
+    if (adRes.ok) {
+      const ad = await adRes.json();
+      const ssdBtn = document.getElementById("ssd-btn");
+      if (ssdBtn && typeof ad.ssd_percent === "number") {
+        ssdBtn.textContent = `💾 Сбор на новый SSD • ${ad.ssd_percent}%`;
+      }
+    }
+  } catch (e) {}
+
+  try {
+    // 4. Живой счётчик и свежие паки из packs.json в превью-карточке
+    const packsRes = await fetch(BASE + "/packs.json" + ts);
+    if (packsRes.ok) {
+      const packs = await packsRes.json();
+      const listEl = document.getElementById("preview-list");
+      if (Array.isArray(packs) && listEl && packs.length > 0) {
+        const official = packs.find(p => (p.source || "").toLowerCase() !== "forblitz");
+        const recentFb = packs.filter(p => (p.source || "").toLowerCase() === "forblitz").slice(-2).reverse();
+        const showcase = [official, ...recentFb].filter(Boolean).slice(0, 3);
+        // Обновляем названия в существующих строках превью, сохраняя твои CSS-классы
+        const rows = listEl.children;
+        showcase.forEach((p, idx) => {
+          if (rows[idx]) {
+            const nameSpan = rows[idx].querySelector(".pack-name") || rows[idx].querySelectorAll("span")[1];
+            if (nameSpan) nameSpan.textContent = p.name;
+          }
+        });
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
