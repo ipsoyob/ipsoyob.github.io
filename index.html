@@ -583,7 +583,6 @@
   </script>
   <script>
 (async function autoSyncSite() {
-  const BASE = "https://" + "raw.githubusercontent." + "com/ipsoyob/blitz-voice-packs/main";
   const ts = "?t=" + Math.floor(Date.now() / 60000);
 
   function replaceTextNode(el, regex, replacement) {
@@ -600,7 +599,7 @@
   }
 
   try {
-    const winRes = await fetch(BASE + "/app_version.json" + ts);
+    const winRes = await fetch("https://github.com/ipsoyob/blitz-voice-packs/raw/refs/heads/main/app_version.json" + ts);
     if (winRes.ok) {
       const win = await winRes.json();
       document.querySelectorAll("a").forEach(a => {
@@ -613,7 +612,7 @@
   } catch (e) {}
 
   try {
-    const andRes = await fetch(BASE + "/android_version.json" + ts);
+    const andRes = await fetch("https://github.com/ipsoyob/blitz-voice-packs/raw/refs/heads/main/android_version.json" + ts);
     if (andRes.ok) {
       const and = await andRes.json();
       document.querySelectorAll("a").forEach(a => {
@@ -626,7 +625,7 @@
   } catch (e) {}
 
   try {
-    const adRes = await fetch(BASE + "/ad.json" + ts);
+    const adRes = await fetch("https://github.com/ipsoyob/blitz-voice-packs/raw/refs/heads/main/ad.json" + ts);
     if (adRes.ok) {
       const ad = await adRes.json();
       if (typeof ad.ssd_percent === "number") {
